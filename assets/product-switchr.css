@@ -1,0 +1,118 @@
+
+
+.custom-switcher-card {
+    display: flex;
+    align-items: center;
+    background-color: #81a6c6;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    gap: 15px;
+    font-family: Arial,sans-serif;
+    max-width: 400px;
+    box-sizing: border-box;
+    animation: pulse 2s ease-out infinite;
+}
+  .custom-switcher-card__image-container {
+    flex-shrink: 0;
+    width: 100px;
+    height: 100px;
+    background-color: #000000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+.custom-switcher-card__image {
+    width: 100%;
+    object-position: top;
+    height: 100%;
+    object-fit: cover;
+}
+
+  .custom-switcher-card__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .custom-switcher-card__title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: #000000;
+  }
+
+  .custom-switcher-card__text {
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.4;
+    color: #f1f1f1;
+  }
+
+
+  @keyframes animationgradienttitle {
+  0%, 100% {
+      color: #C00707;
+  }
+  33% {
+      color: #FF4400;
+  }
+  66% {
+      color: #070707;
+  }
+}
+
+
+
+.c-article__title {
+  font-size: 3em;
+  color: #C00707;
+  animation-duration: 3s;
+  animation-name: animationgradienttitle;
+  animation-iteration-count: infinite;
+  animation-fill-mode: forwards;
+}
+
+
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0px rgba(0,210,255,1),0 0 0 0px rgba(0,210,255,0.85);  }
+  100% { box-shadow: 0 0 0 15px rgba(0,210,255,0),0 0 0 30px rgba(0,210,255,0); }
+}
+
+/* Loader Styles */
+body.is-loading::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.7);
+  z-index: 9998;
+}
+
+body.is-loading::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #2C2C2C;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  z-index: 9999;
+}
+
+@keyframes spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+
+

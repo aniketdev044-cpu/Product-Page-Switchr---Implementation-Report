@@ -1,0 +1,33 @@
+
+
+{% if block.settings.product_list != blank %}
+
+    <h1 class="c-article__title">
+    Click card to switch product
+    </h1>
+
+  {% for product in block.settings.product_list %}
+    <div
+      class="custom-switcher-card moving-border"
+      id="product-{{ product.id }}"
+      data-product-handle="{{ product.handle }}"
+      data-product-title="{{ product.title }}"
+    >
+      <div class="custom-switcher-card__image-container">
+        <img
+          class="custom-switcher-card__image"
+          src="{{ product.featured_image | image_url: width: 500 }}"
+          alt="{{ product.title }}"
+          loading="lazy"
+        >
+      </div>
+      <div class="custom-switcher-card__content">
+        <h3 class="custom-switcher-card__title">{{ product.title }}</h3>
+        <div class="custom-switcher-card__price">{{ product.price | money }}</div>
+        <div class="custom-switcher-card__text">{{ product.description | strip_html | truncate: 60 }}</div>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+
+

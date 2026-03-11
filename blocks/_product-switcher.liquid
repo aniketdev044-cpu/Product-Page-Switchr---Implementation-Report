@@ -1,0 +1,23 @@
+{% render 'product-switchr' , block: block %}
+
+
+{% schema %}
+{
+  "name": "Product Switchr",
+  "tag": null,
+  "settings": [
+    {
+    "type": "product_list",
+    "id": "product_list",
+    "label": "Products",
+    "limit": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Switchr",
+      "category": "t:categories.layout"
+    }
+  ] 
+}
+{% endschema %}
